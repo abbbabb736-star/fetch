@@ -1,36 +1,34 @@
 const container = document.getElementById("products-container");
+const modal = document.getElementById("product-modal");
 
-fetch("http://localhost:5000/products")
+fetch("https://dummyjson.com/products")
   .then((res) => res.json())
   .then((data) => {
     data.products.forEach((item) => {
-      container.innerHTML += `
-                <div class="card">
-                
-                    <img src="${item.assets/images/elleps.png}">
-   
-   
-                    <b><p>${item.name}</p></b>
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+          <img src="${item.thumbnail}">
+          <b><p>${item.title}</p></b>
+          <p>Narxi: $${item.price}</p>
+      `;
 
-                    <p>Narxi: $${item.price}</p>
-                    
-                </div>
-            `;
+      card.onclick = () => {
+        modal.innerHTML = `
+          <div class="modal-content">
+            <img src="${item.thumbnail}">
+            <h2>${item.title}</h2>
+            <p>${item.description}</p>
+            <button onclick="closeModal()">Yopish</button>
+          </div>
+        `;
+        modal.style.display = "block";
+      };
+
+      container.appendChild(card);
     });
   });
 
-//           KANSPEKT             //
-
-// .then((res) => res.json())
-
-// json() = funksiya bu  malumoti oladide biza oqiy oladigan JavaScript Obekti holatiga keldiradi
-
-// data bu  shu .json() dan chiqqan tayyor obyerk
-
-// forEach((item) => { ... }) bu shu ichida nechta kod bosa hamasini
-// oqidi polniy keyin item dib nomlab ketadi ism qoyibde
-
-// innerHTML = bu HTML elementni ichki qismi
-
-// += qilinganini sababi agar = qoyse yengisini qoshib undan oldingisini ochirvoradi
-// shu uchun plus va tenglik qoyish kerede
+function closeModal() {
+  modal.style.display = "none";
+}
